@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: php tests/run.php
+      - name: Prepare production package
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          tar -czf "im-sdk-php-${VERSION}.tar.gz" composer.json README.md LICENSE src
+          sha256sum "im-sdk-php-${VERSION}.tar.gz" > SHA256SUMS
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" im-sdk-php-*.tar.gz SHA256SUMS --generate-notes

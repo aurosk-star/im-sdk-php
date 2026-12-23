@@ -1,5 +1,11 @@
 # aurosk-star/im-sdk-php（PHP）
 
+[![CI](https://img.shields.io/github/actions/workflow/status/aurosk-star/im-sdk-php/ci.yml?branch=main&label=CI)](https://github.com/aurosk-star/im-sdk-php/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/aurosk-star/im-sdk-php?label=release&color=orange)](https://github.com/aurosk-star/im-sdk-php/releases)
+[![Downloads](https://img.shields.io/github/downloads/aurosk-star/im-sdk-php/total?label=downloads&color=blue)](https://github.com/aurosk-star/im-sdk-php/releases)
+[![Packagist version](https://img.shields.io/packagist/v/aurosk-star/im-sdk-php.svg)](https://packagist.org/packages/aurosk-star/im-sdk-php)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 [aurosk-IM](https://github.com/aurosk-star/aurosk-im) 服务端 API（`/api/im/v1`）的 PHP SDK，要求 PHP >= 7.4，无第三方依赖（优先 cURL，缺失时回退 stream context）。
 
 ## 安装
@@ -101,3 +107,13 @@ php tests/run.php
 # 或
 composer test
 ```
+
+## 生产包与发布
+
+```bash
+tar -czf im-sdk-php-1.0.0.tar.gz composer.json README.md LICENSE src
+```
+
+- GitHub Release 附件提供生产包 `im-sdk-php-1.0.0.tar.gz` 与 `SHA256SUMS`。
+- 发布 Packagist 需推送版本标签并在 Packagist 提交 `https://github.com/aurosk-star/im-sdk-php`；CI 在 `v*` 标签触发 Release 流程。
+- 当前版本 `1.0.0`，遵循语义化版本。
