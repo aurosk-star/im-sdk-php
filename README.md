@@ -7,6 +7,10 @@
 
 [aurosk-IM](https://github.com/aurosk-star/aurosk-im) 服务端 API（`/api/im/v1`）的 PHP SDK，要求 PHP >= 7.4，无第三方依赖（优先 cURL，缺失时回退 stream context）。
 
+- 仓库地址：https://github.com/aurosk-star/im-sdk-php
+- 当前版本：`1.0.0`（Apache-2.0）
+- 相关仓库：[aurosk-im](https://github.com/aurosk-star/aurosk-im) · [im-sdk-go](https://github.com/aurosk-star/im-sdk-go) · [im-sdk-node](https://github.com/aurosk-star/im-sdk-node) · [im-sdk-js](https://github.com/aurosk-star/im-sdk-js)
+
 ## 安装
 
 ```bash
@@ -107,12 +111,10 @@ php tests/run.php
 composer test
 ```
 
-## 生产包与发布
+## 生产包、版本与发版
 
-```bash
-tar -czf im-sdk-php-1.0.0.tar.gz composer.json README.md LICENSE src
-```
-
-- GitHub Release 附件提供生产包 `im-sdk-php-1.0.0.tar.gz` 与 `SHA256SUMS`。
-- 发布 Packagist 需推送版本标签并在 Packagist 提交 `https://github.com/aurosk-star/im-sdk-php`；CI 在 `v*` 标签触发 Release 流程。
-- 当前版本 `1.0.0`，遵循语义化版本。
+- 当前版本 `1.0.0`，遵循语义化版本；协议不兼容变更升级主版本号。
+- **普通 push / PR 只运行 CI 测试与构建，不会发版。**
+- 发版由 CI 完成：推送 `vX.Y.Z` 标签（或在 Actions 手动触发 `Release` 并填写版本号），CI 校验 tag 与 `composer.json` 版本一致后执行测试、打包、生成 `SHA256SUMS`，创建/更新 GitHub Release 并上传资产。
+- 生产包：GitHub Release 资产 `im-sdk-php-X.Y.Z.tar.gz`；本地可用 `tar -czf im-sdk-php-1.0.0.tar.gz composer.json README.md LICENSE src` 验证。
+- 发布 Packagist：在 Packagist 提交 `https://github.com/aurosk-star/im-sdk-php` 后，GitHub tag 触发自动更新；若配置 `PACKAGIST_TOKEN`，CI 发版时会额外调用更新 API。
