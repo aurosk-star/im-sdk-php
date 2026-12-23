@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -22,7 +23,12 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           tar -czf "im-sdk-php-${VERSION}.tar.gz" composer.json README.md LICENSE src
           sha256sum "im-sdk-php-${VERSION}.tar.gz" > SHA256SUMS
-      - name: Create GitHub Release
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" im-sdk-php-*.tar.gz SHA256SUMS --generate-notes
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" im-sdk-php-*.tar.gz SHA256SUMS --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" im-sdk-php-*.tar.gz SHA256SUMS --generate-notes
+          fi
