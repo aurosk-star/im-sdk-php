@@ -3,7 +3,6 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/aurosk-star/im-sdk-php/ci.yml?branch=main&label=CI)](https://github.com/aurosk-star/im-sdk-php/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/aurosk-star/im-sdk-php?label=release&color=orange)](https://github.com/aurosk-star/im-sdk-php/releases)
 [![Downloads](https://img.shields.io/github/downloads/aurosk-star/im-sdk-php/total?label=downloads&color=blue)](https://github.com/aurosk-star/im-sdk-php/releases)
-[![Packagist version](https://img.shields.io/packagist/v/aurosk-star/im-sdk-php.svg)](https://packagist.org/packages/aurosk-star/im-sdk-php)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 [aurosk-IM](https://github.com/aurosk-star/aurosk-im) 服务端 API（`/api/im/v1`）的 PHP SDK，要求 PHP >= 7.4，无第三方依赖（优先 cURL，缺失时回退 stream context）。
